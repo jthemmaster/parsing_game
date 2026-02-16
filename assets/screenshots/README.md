@@ -7,7 +7,7 @@ Use this guide to produce consistent, CV-quality visuals for the project README.
 Place the files in this folder with exactly these names:
 
 1. `01-3d-scene.png`
-2. `02-manual-bond-assignment.png`
+2. `02-manual-bond-assigment.png`
 
 ## Capture Checklist
 
@@ -24,7 +24,7 @@ Place the files in this folder with exactly these names:
 - Full app layout.
 - 3D molecule scene visible.
 
-### `02-manual-bond-assignment.png`
+### `02-manual-bond-assigment.png`
 - Reactant stage active.
 - At least one visible manual bond toggle (reactant or product).
 - Clear indication you are in bond-editing workflow.

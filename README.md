@@ -42,7 +42,7 @@ Main 3D trajectory viewer during labeling.
 
 ### 2) Manual Bond Assignment
 
-![Manual bond assignment](assets/screenshots/02-manual-bond-assignment.png)
+![Manual bond assignment](assets/screenshots/02-manual-bond-assigment.png)
 
 Reactant/product bond editing workflow for a selected reaction.
 
