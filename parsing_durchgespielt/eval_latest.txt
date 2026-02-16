@@ -1,0 +1,696 @@
+
+[1m══════════════════════════════════════════════════════════════════════[0m
+[1m  Reaction Parser Evaluation[0m
+[1m══════════════════════════════════════════════════════════════════════[0m
+  Program:      [96mopenevolve_output_long_1000/best/best_program.py[0m
+  Labels:       [96m/Users/janmeissner/code/parsing_dataset/labeled_reactions.json[0m
+  Runs dir:     [96m/Users/janmeissner/code/parsing_dataset/runs_init[0m
+  Labeled runs: [96m100[0m
+  Frame tol:    [96m500[0m
+[1m══════════════════════════════════════════════════════════════════════[0m
+
+  [1m┌─ run_00000_e5d9788b[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (4/5 matched, 1 FP, 1 missed)[0m
+  │
+  │  [92mMatched (4):[0m
+  │    [92mGT:   frames 60–124  atoms [7, 2, 8, 6, 1, 0, 3, 4, 5, 14, 13]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH forming DMS radical and water"[0m
+  │    [92mPred: frames 93–133  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "ManualOpt frame ~111"[0m
+  │    [92mGT:   frames 0–122  atoms [9, 10, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 31–71  atoms [9, 10, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~49"[0m
+  │    [92mGT:   frames 256–352  atoms [1, 8, 2, 6, 7, 3, 0, 5, 19, 20]  SMILES: [H][C]([H])SC([H])([H])[H].[O][O]>>[H]C([H])([H])SC([H])([H])O[O]  "DMS radical reacts with O2 forming Ch3SC(O2)H2"[0m
+  │    [92mPred: frames 274–314  atoms [0, 1, 2, 3, 5, 6, 7, 8, 19, 20]  SMILES: [H][C]([H])SC([H])([H])[H].[O][O]>>[H]C([H])([H])SC([H])([H])O[O]  "ManualOpt frame ~292"[0m
+  │    [92mGT:   frames 834–958  atoms [12, 11, 9, 10]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals form H2O2"[0m
+  │    [92mPred: frames 857–897  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~875"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 146–216  atoms [15, 16, 9, 10]  SMILES: [H][O].[O][O]>>[H][O].[O][O]  "OOOH radical dissociation"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 186–226  atoms [9, 10, 15, 16]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~204"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00001_883506a2: [92m✓ PERFECT (4/4 matched, 0 FP)[0m
+  [92m✓[0m run_00002_8ea179a5: [92m✓ PERFECT (4/4 matched, 0 FP)[0m
+  [92m✓[0m run_00003_ba9d0b0d: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [92m✓[0m run_00004_af9d3b8e: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00005_ffdc1b5b: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00006_6b68d36c: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [92m✓[0m run_00007_98e192a0: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00008_866e6f1a[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (2/2 matched)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 39–241  atoms [5, 4, 3, 0, 1, 2, 8, 7, 6, 13, 14, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "DMS reacts with two OH radicals forming CH3(OH)S(OH)CH3"[0m
+  │    [92mPred: frames 46–86  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~64"[0m
+  │    [92mGT:   frames 395–473  atoms [9, 10, 3, 0, 4, 5, 13, 14, 1, 11, 12, 2, 6, 7, 8]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])([C]([H])[H])C([H])([H])[H].[H]O[H]  "CH3(OH)S(OH)CH3 reacts with OH radical forming CH2(OH)S(OH)CH3 and water"[0m
+  │    [92mPred: frames 424–464  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])([C]([H])[H])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~442"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 148–188  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~166"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00009_747e6d2e: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00010_72413430[0m  (1000 frames, 21 atoms)
+  │  [91m✗ MISSED ALL (3 GT reactions, 0 predictions)[0m
+  │
+  │  [91mMissed (3):[0m
+  │    [91mGT: frames 40–85  atoms [0, 5, 3, 4, 2, 7, 6, 8, 1, 14, 13]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [91mGT: frames 65–132  atoms [1, 0, 5, 3, 4, 2, 6, 9, 19, 20, 12, 11, 10, 8]  SMILES: [H]OO[O].[H][C]([H])SC([H])([H])[H].[H][O]>>[H]OO[O].[H]O[H].[H][C]SC([H])([H])[H]  "DMS radical reacts with OH radical and OOOH radical forming CHSCH3, water and OOOH radical"[0m
+  │    [91mGT: frames 55–79  atoms [20, 19, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00011_3018fc60: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00012_b0a3abae[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (3/3 matched)[0m
+  │
+  │  [92mMatched (3):[0m
+  │    [92mGT:   frames 10–125  atoms [18, 17, 13, 14]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH forming OOOH"[0m
+  │    [92mPred: frames 22–62  atoms [13, 14, 17, 18]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~40"[0m
+  │    [92mGT:   frames 230–396  atoms [0, 4, 3, 5, 1, 9, 10, 11, 12, 2, 8, 7, 6]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "DMS reacts with two OH radicals forming CH3(OH)S(OH)CH3"[0m
+  │    [92mPred: frames 246–286  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~264"[0m
+  │    [92mGT:   frames 652–825  atoms [18, 17, 13, 14]  SMILES: [H]OO[O]>>[H][O].[O][O]  "OOOH radical dissociates into O2 and OH radical"[0m
+  │    [92mPred: frames 725–765  atoms [13, 14, 17, 18]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~743"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 277–317  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~295"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00013_30b1e936: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00014_fea0dbb0[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 0 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 67–140  atoms [13, 14, 6, 2, 7, 8, 1, 0, 4, 3, 5]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH forming DMS radical and water"[0m
+  │    [92mPred: frames 84–124  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "ManualOpt frame ~102"[0m
+  │    [92mGT:   frames 196–264  atoms [6, 2, 7, 1, 0, 5, 3, 4, 11, 19, 20]  SMILES: [H][C]([H])SC([H])([H])[H].[O]O[O]>>[H]OO[O].[H][C]SC([H])([H])[H]  "DMS radical reacts with O3 forming CHSCH3 and OOOH radical"[0m
+  │    [92mPred: frames 206–246  atoms [0, 1, 2, 3, 4, 5, 6, 7, 11, 19, 20]  SMILES: [H][C]([H])SC([H])([H])[H].[O]O[O]>>[H]OO[O].[H][C]SC([H])([H])[H]  "ManualOpt frame ~224"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 40–115  atoms [10, 9, 11, 12, 19, 20]  SMILES: [H][O].[H][O].[O][O]>>[H]O[H].[O]O[O]  "Two OH radicals and 1 O2 react to O3 and H2O"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00015_1e630d2f: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00016_2411af2e: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00017_2d7adf1c[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (3/3 matched)[0m
+  │
+  │  [92mMatched (3):[0m
+  │    [92mGT:   frames 220–392  atoms [19, 20, 11, 12]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH forming OOOH radical"[0m
+  │    [92mPred: frames 303–343  atoms [11, 12, 19, 20]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~321"[0m
+  │    [92mGT:   frames 606–843  atoms [16, 15, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 754–794  atoms [9, 10, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~772"[0m
+  │    [92mGT:   frames 288–428  atoms [13, 14, 1, 0, 3, 4, 5, 2, 8, 7, 6]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3S(OH)CH3"[0m
+  │    [92mPred: frames 359–399  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~377"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 531–571  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 19, 20]  SMILES: [H]OO[O].[H]O[S](C([H])([H])[H])C([H])([H])[H]>>[H]OOOS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~549"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00018_de30eb94[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 2 extra FP (2/2 matched)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 85–143  atoms [9, 10, 5, 4, 0, 3, 1, 2, 6, 8, 7]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [92mPred: frames 105–145  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "ManualOpt frame ~123"[0m
+  │    [92mGT:   frames 245–339  atoms [0, 3, 4, 1, 2, 6, 8, 7, 13, 14]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])S[C]([H])[H]  "DMS radical reacts with OH radical forming CH2SCH2 and water"[0m
+  │    [92mPred: frames 285–325  atoms [0, 1, 2, 3, 4, 6, 7, 8, 13, 14]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])S[C]([H])[H]  "ManualOpt frame ~303"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 428–468  atoms [11, 12, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~446"[0m
+  │    [93mPred: frames 656–696  atoms [11, 12, 15, 16]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~674"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00019_39650453[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 2 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 0–135  atoms [13, 14, 11, 12, 1, 0, 3, 4, 5, 2, 7, 8, 6]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "DMS reacts with two OH radicals forming CH3(OH)S(OH)CH3"[0m
+  │    [92mPred: frames 64–104  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 17, 18]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[O][O]>>[H]O[S](O[H])(O[O])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~82"[0m
+  │    [92mGT:   frames 9–162  atoms [10, 9, 16, 15]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 64–104  atoms [9, 10, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~82"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 135–265  atoms [11, 12, 13, 14, 1, 0, 5, 3, 4, 2, 6, 7, 8]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]C([H])([H])[H].[H]O[S]([O])C([H])([H])[H]  "CH3(OH)S(OH)CH3 reacts to HO(O)SCH3 and methane"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 162–202  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]>>[H]O[S](O[H])C([H])([H])[H].[H][C]([H])[H]  "ManualOpt frame ~180"[0m
+  │    [93mPred: frames 203–243  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]O[S](O[H])C([H])([H])[H].[H][C]([H])[H]>>[H]C([H])([H])[H].[H]O[S]([O])C([H])([H])[H]  "ManualOpt frame ~221"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00020_35754b6b[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (3/3 matched)[0m
+  │
+  │  [92mMatched (3):[0m
+  │    [92mGT:   frames 53–103  atoms [3, 0, 5, 4, 1, 2, 8, 7, 6, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH forming DMS radical and water"[0m
+  │    [92mPred: frames 69–109  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 19, 20]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[O][O]>>[H]O[H].[H][C]([H])[S](O[O])C([H])([H])[H]  "ManualOpt frame ~87"[0m
+  │    [92mGT:   frames 446–508  atoms [4, 5, 0, 3, 1, 2, 6, 7, 11, 12]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]SC([H])([H])[H]  "DMS radical reacts with OH forming CHSCH3 and water"[0m
+  │    [92mPred: frames 461–501  atoms [0, 1, 2, 3, 4, 5, 6, 7, 11, 12]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]SC([H])([H])[H]  "ManualOpt frame ~479"[0m
+  │    [92mGT:   frames 197–336  atoms [16, 15, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 246–286  atoms [9, 10, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~264"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 138–178  atoms [0, 1, 2, 3, 4, 5, 6, 7, 19, 20]  SMILES: [H][C]([H])[S](O[O])C([H])([H])[H]>>[H][C]([H])SC([H])([H])[H].[O][O]  "ManualOpt frame ~156"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00021_cd80c7f7[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 2 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 59–135  atoms [0, 3, 4, 5, 1, 2, 11, 12, 6, 7, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OC([H])([H])SC([H])([H])[H].[H]O[H]  "DMS reacts with two OH radicals forming CH3SCH2OH and water"[0m
+  │    [92mPred: frames 69–109  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OC([H])([H])SC([H])([H])[H].[H]O[H]  "ManualOpt frame ~87"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 331–371  atoms [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])O[H]>>[H]OC([H])([H])SC([H])([H])[H].[H][O]  "ManualOpt frame ~349"[0m
+  │    [93mPred: frames 652–692  atoms [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])O[H]>>[H]OC([H])([H])SC([H])([H])[H].[H][O]  "ManualOpt frame ~670"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00022_fc1548bb: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00023_eb1a165e: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [1m┌─ run_00024_22da9e22[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 161–300  atoms [15, 16, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 191–231  atoms [9, 10, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~209"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 831–871  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~849"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00025_c6fcd1e6[0m  (1000 frames, 21 atoms)
+  │  [91m✗ FALSE POSITIVES on no-reaction run (1 predicted)[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 830–870  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~848"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00026_91aaa89b: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00027_eb591ebd[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 162–357  atoms [12, 11, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 221–261  atoms [11, 12, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~239"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 188–228  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])SC([H])([H])[H].[H][O]  "ManualOpt frame ~206"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00028_34ce35fe[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 1 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 173–246  atoms [1, 0, 5, 3, 4, 2, 7, 6, 8, 11, 12, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "CH3S(OH)CH3 reacts with OH radical forming DMSO and water"[0m
+  │    [92mPred: frames 173–213  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~191"[0m
+  │    [92mGT:   frames 198–342  atoms [9, 10, 20, 19]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 235–275  atoms [9, 10, 19, 20]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~253"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 57–187  atoms [8, 2, 7, 6, 1, 0, 5, 4, 3, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3S(OH)CH3"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 129–169  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]>>[H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]  "ManualOpt frame ~147"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00029_ee2f216b: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00030_4a1fea36: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [1m┌─ run_00031_1259474e[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/3 matched, 1 FP, 2 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 599–788  atoms [13, 14, 17, 18]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 636–676  atoms [13, 14, 17, 18]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~654"[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 47–91  atoms [9, 10, 5, 4, 0, 3, 7, 8, 6, 2, 1]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [91mGT: frames 926–999  atoms [18, 17, 13, 14]  SMILES: [H]OO[O]>>[H][O].[O][O]  "OOOH radical dissociates to O2 and OH radical"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 70–110  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 17, 18]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H]OO[O].[H][O]>>[H]O[H].[H][C]([H])[S](O[O])C([H])([H])[H].[H][O]  "ManualOpt frame ~88"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00032_1c9d96de: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [1m┌─ run_00033_de4c97f2[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (2/2 matched)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 45–121  atoms [7, 8, 2, 6, 1, 0, 3, 5, 4, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH forming DMS radical and water"[0m
+  │    [92mPred: frames 69–109  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 17, 18]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[O][O]>>[H]O[H].[H][C]([H])[S](O[O])C([H])([H])[H]  "ManualOpt frame ~87"[0m
+  │    [92mGT:   frames 457–590  atoms [13, 14, 1, 0, 5, 3, 2, 8, 6, 7]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H]  "DMS radical reacts with OH radical forming CH2S(OH)CH3"[0m
+  │    [92mPred: frames 498–538  atoms [0, 1, 2, 3, 5, 6, 7, 8, 13, 14]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H]  "ManualOpt frame ~516"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 130–170  atoms [0, 1, 2, 3, 5, 6, 7, 8, 17, 18]  SMILES: [H][C]([H])[S](O[O])C([H])([H])[H]>>[H][C]([H])SC([H])([H])[H].[O][O]  "ManualOpt frame ~148"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00034_04d3c3e4: [92m✓ PERFECT (4/4 matched, 0 FP)[0m
+  [1m┌─ run_00035_bbb8491d[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 34–121  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 62–102  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~80"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 113–153  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18]  SMILES: [H]C([H])([H])[S](O[O])C([H])([H])[H]>>[H]C([H])([H])SC([H])([H])[H].[O][O]  "ManualOpt frame ~131"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00036_5305c240[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (3/3 matched)[0m
+  │
+  │  [92mMatched (3):[0m
+  │    [92mGT:   frames 0–94  atoms [1, 2, 8, 7, 6, 0, 4, 3, 5, 9, 10, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "DMS reacts with two OH radicals forming CH3(OH)S(OH)CH3"[0m
+  │    [92mPred: frames 24–64  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~42"[0m
+  │    [92mGT:   frames 80–118  atoms [9, 10, 1, 11, 12, 2, 7, 8, 6, 13, 14, 0, 4, 3, 5]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])([C]([H])[H])C([H])([H])[H].[H]O[H]  "CH3(OH)S(OH)CH3 reacts with OH radical forming CH3(OH)S(OH)CH2 and water"[0m
+  │    [92mPred: frames 82–122  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])([C]([H])[H])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~100"[0m
+  │    [92mGT:   frames 118–184  atoms [1, 0, 3, 4, 5, 2, 6, 7, 11, 12, 9, 10]  SMILES: [H]OS(O[H])([C]([H])[H])C([H])([H])[H]>>[H]O[H].[H][C]([H])[S]([O])C([H])([H])[H]  "CH2(OH)S(OH)CH3 reacts to DMSO radical and water"[0m
+  │    [92mPred: frames 130–170  atoms [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]  SMILES: [H]OS(O[H])([C]([H])[H])C([H])([H])[H]>>[H]O[H].[H][C]([H])[S]([O])C([H])([H])[H]  "ManualOpt frame ~148"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 62–102  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualRecallSulfur frame ~80"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00037_ff8ce7c4[0m  (1000 frames, 21 atoms)
+  │  [91m✗ MISSED ALL (2 GT reactions, 0 predictions)[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 34–97  atoms [10, 9, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [91mGT: frames 871–999  atoms [1, 0, 4, 5, 3, 2, 7, 8, 6, 12, 11]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3(OH)SCH3"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00038_8c093fd2: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00039_7e20cdf1: [92m✓ PERFECT (4/4 matched, 0 FP)[0m
+  [92m✓[0m run_00040_3358a76d: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [92m✓[0m run_00041_93a81be5: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00042_98559516: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [1m┌─ run_00043_ee26947e[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 2 extra FP (2/2 matched)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 57–238  atoms [12, 11, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 191–231  atoms [11, 12, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~209"[0m
+  │    [92mGT:   frames 100–171  atoms [15, 16, 1, 2, 8, 7, 6, 0, 5, 4, 3]  SMILES: [H]C([H])([H])SC([H])([H])[H].[O][O]>>[H]C([H])([H])[S](O[O])C([H])([H])[H]  "DMS reacts with O2 forming CH3(O2)SCH3"[0m
+  │    [92mPred: frames 94–134  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 15, 16, 17, 18]  SMILES: [H]C([H])([H])SC([H])([H])[H].[O][O].[O][O]>>[H]C([H])([H])S(O[O])(O[O])C([H])([H])[H]  "ManualOpt frame ~112"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 191–231  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 15, 16]  SMILES: [H]C([H])([H])[S](O[O])C([H])([H])[H]>>[H]C([H])([H])S1(C([H])([H])[H])OO1  "ManualOpt frame ~209"[0m
+  │    [93mPred: frames 335–375  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 15, 16]  SMILES: [H]C([H])([H])S1(C([H])([H])[H])OO1>>[H]C([H])([H])[S](O[O])C([H])([H])[H]  "ManualOpt frame ~353"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00044_a2b26aef: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [92m✓[0m run_00045_a4ab10be: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00046_44c02a72: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00047_fa60e785[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/2 matched, 1 FP, 1 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 221–312  atoms [13, 14, 6, 2, 8, 7, 1, 0, 3, 5, 4]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [92mPred: frames 250–290  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]O[H].[H]O[S]([C]([H])[H])C([H])([H])[H]  "ManualOpt frame ~268"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 567–658  atoms [11, 12, 2, 8, 7, 1, 0, 4, 3, 5]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H]  "DMS radical reacts with OH radical forming CH3(OH)SCH3"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 56–96  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~74"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00048_a5f4eef5[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/4 matched, 1 FP, 2 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 84–271  atoms [10, 9, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH react to H2O2"[0m
+  │    [92mPred: frames 130–170  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~148"[0m
+  │    [92mGT:   frames 273–327  atoms [10, 9, 11, 12]  SMILES: [H]OO[H]>>[H][O].[H][O]  "H2O2 dissociates into two OH radicals"[0m
+  │    [92mPred: frames 296–336  atoms [9, 10, 11, 12]  SMILES: [H]OO[H]>>[H][O].[H][O]  "ManualOpt frame ~314"[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 336–505  atoms [9, 10, 1, 0, 3, 5, 4, 2, 6, 7, 8]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH forming CH3(OH)SCH3"[0m
+  │    [91mGT: frames 493–541  atoms [9, 10, 1, 0, 5, 3, 4, 2, 7, 8, 6, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "CH3(OH)SCH3 reacts with OH radical forming DMSO and water"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 488–528  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~506"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00049_fffc382a: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00050_1d45a9f4: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00051_d6a11d39[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 2 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 0–155  atoms [10, 9, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 25–65  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~43"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 84–124  atoms [13, 14, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~102"[0m
+  │    [93mPred: frames 249–289  atoms [13, 14, 15, 16]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~267"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00052_78b3181f: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [1m┌─ run_00053_9f0b01ea[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 209–417  atoms [12, 11, 9, 10]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 274–314  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~292"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 92–132  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])SC([H])([H])[H].[H][O]  "ManualOpt frame ~110"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00054_4ba79156: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00055_08491ad1: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00056_55ad239b: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00057_0f7196ef: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [1m┌─ run_00058_870f9fb5[0m  (1000 frames, 21 atoms)
+  │  [91m✗ MISSED ALL (2 GT reactions, 1 predictions)[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 40–116  atoms [12, 11, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [91mGT: frames 80–119  atoms [9, 10, 8, 6, 2, 7, 1, 0, 5, 3, 4]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 151–191  atoms [0, 1, 2, 3, 4, 5, 6, 7, 15, 16]  SMILES: [H][C]([H])[S](O[O])C([H])([H])[H]>>[H][C]([H])SC([H])([H])[H].[O][O]  "ManualOpt frame ~169"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00059_f29947b3: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00060_859caf3d[0m  (1000 frames, 21 atoms)
+  │  [91m✗ MISSED ALL (3 GT reactions, 1 predictions)[0m
+  │
+  │  [91mMissed (3):[0m
+  │    [91mGT: frames 63–78  atoms [1, 2, 7, 8, 6, 0, 3, 5, 4, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [91mGT: frames 81–87  atoms [0, 3, 4, 2, 7, 6, 8, 11, 12, 1]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])S[C]([H])[H]  "DMS radical reacts with OH radical forming CH2SCH2 and water"[0m
+  │    [91mGT: frames 92–137  atoms [2, 7, 6, 1, 0, 3, 4, 9, 10]  SMILES: [H][C]([H])S[C]([H])[H].[H][O]>>[H]O[S]([C]([H])[H])[C]([H])[H]  "CH2SCH2 reacts with OH forming CH2S(OH)CH2"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 68–108  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[H][O]>>[H]O[H].[H]O[H].[H]O[S]([C]([H])[H])[C]([H])[H]  "ManualOpt frame ~86"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00061_30a95607[0m  (1000 frames, 21 atoms)
+  │  [91m✗ FALSE POSITIVES on no-reaction run (1 predicted)[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 165–205  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])SC([H])([H])[H].[H][O]  "ManualOpt frame ~183"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00062_654fd158: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [92m✓[0m run_00063_4429db03: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [92m✓[0m run_00064_1ca3ce48: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [1m┌─ run_00065_5c445cf5[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 0 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 78–111  atoms [1, 2, 8, 7, 6, 0, 5, 4, 3, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [92mPred: frames 78–118  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]O[H].[H]O[S]([C]([H])[H])C([H])([H])[H]  "ManualOpt frame ~96"[0m
+  │    [92mGT:   frames 474–532  atoms [10, 9, 14, 13, 1, 0, 5, 4, 2, 8, 6, 7]  SMILES: [H]O[S]([C]([H])[H])C([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])[S]([O])C([H])([H])[H]  "CH2(OH)SCH3 reacts with OH radical forming DMSO radical and water"[0m
+  │    [92mPred: frames 484–524  atoms [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 13, 14]  SMILES: [H]O[S]([C]([H])[H])C([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])[S]([O])C([H])([H])[H]  "ManualOpt frame ~502"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 131–203  atoms [13, 14, 1, 0, 5, 4, 2, 6, 7, 8]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H]  "CH2SCH3 reacts with OH radical forming CH2(OH)SCH3"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00066_6b45351b: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [92m✓[0m run_00067_e0df95cb: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [92m✓[0m run_00068_9f900fd7: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00069_81b8b27b: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [1m┌─ run_00070_7a28aec0[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/3 matched, 2 FP, 2 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 366–486  atoms [2, 7, 8, 6, 16, 15]  SMILES: [H][C]([H])[H].[O][O]>>[H]C([H])([H])O[O]  "Methyl radical reacts with O2 forming CH3O2 (Criegee intermediate)"[0m
+  │    [92mPred: frames 428–468  atoms [2, 6, 7, 8, 15, 16]  SMILES: [H][C]([H])[H].[O][O]>>[H]C([H])([H])O[O]  "ManualOpt frame ~446"[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 0–150  atoms [2, 7, 6, 8, 1, 9, 10, 0, 3, 4, 5, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[H][O]>>[H]OS(O[H])(O[H])C([H])([H])[H].[H][C]([H])[H]  "DMS reacts with three OH radicals forming CH3(OH)(OH)SOH and a methyl radical"[0m
+  │    [91mGT: frames 149–187  atoms [1, 9, 10, 0, 4, 3, 5, 11, 12, 13, 14]  SMILES: [H]OS(O[H])(O[H])C([H])([H])[H]>>[H]O[H].[H]O[S]([O])C([H])([H])[H]  "CH3(OH)(OH)S(OH) reacts to CH3(O)SOH and water"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 45–85  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[H][O]>>[H]O[S](O[H])(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~63"[0m
+  │    [93mPred: frames 159–199  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  SMILES: [H]O[S](O[H])(O[H])(C([H])([H])[H])C([H])([H])[H]>>[H]O[H].[H]O[S]([O])C([H])([H])[H].[H][C]([H])[H]  "ManualOpt frame ~177"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00071_e2e82590[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/2 matched, 1 FP, 1 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 50–163  atoms [1, 0, 5, 4, 3, 19, 20, 2, 6, 8, 7, 9, 10]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[O][O]>>[H]OS(O[O])(C([H])([H])[H])C([H])([H])[H]  "DMS reacts with O2 and OH radical forming CH3(O2)S(OH)CH3"[0m
+  │    [92mPred: frames 76–116  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 19, 20]  SMILES: [H]C([H])([H])SC([H])([H])[H].[O][O]>>[H]C([H])([H])[S](O[O])C([H])([H])[H]  "ManualOpt frame ~94"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 161–268  atoms [1, 0, 4, 5, 3, 19, 20, 2, 7, 8, 6, 9, 10, 11, 12]  SMILES: [H]OS(O[O])(C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H].[O][O]  "CH3(O2)S(OH)CH3 reacts with OH radical forming DMSO, water and O2"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 207–247  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 20]  SMILES: [H]OS(O[O])(C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H].[O][O]  "ManualOpt frame ~225"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00072_d790fbed[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/2 matched, 0 FP, 1 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 188–296  atoms [11, 12, 1, 2, 8, 6, 0, 5, 3, 4]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H]  "DMS radical reacts with OH forming CH3S(OH)CH3"[0m
+  │    [92mPred: frames 190–230  atoms [0, 1, 2, 3, 4, 5, 6, 8, 11, 12, 17, 18]  SMILES: [H][C]([H])[S](O[O])C([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H].[O][O]  "ManualOpt frame ~208"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 108–201  atoms [1, 0, 5, 3, 4, 2, 7, 6, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00073_928ebdaa: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00074_b8362219: [92m✓ CORRECT (no reactions)[0m
+  [1m┌─ run_00075_1633acb6[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (1/1 matched)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 475–593  atoms [9, 10, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 501–541  atoms [9, 10, 13, 14]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~519"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 288–328  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])SC([H])([H])[H].[H][O]  "ManualOpt frame ~306"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00076_fcbcd538: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00077_7a843e15[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 1 extra FP (2/2 matched)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 54–161  atoms [1, 0, 5, 4, 3, 2, 8, 7, 6, 11, 12, 13, 14, 9, 10]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[H][O]>>[H]O[C]([H])SC([H])([H])[H].[H]O[H].[H]O[H]  "DMS reacts with three OH radicals forming HOCHSCH3 and two water molecules"[0m
+  │    [92mPred: frames 63–103  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 19, 20]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[H][O].[O][O]>>[H]OC([H])(O[O])SC([H])([H])[H].[H]O[H].[H]O[H]  "ManualOpt frame ~81"[0m
+  │    [92mGT:   frames 342–415  atoms [1, 2, 8, 13, 0, 4, 3, 5, 15, 16]  SMILES: [H][C]([O])SC([H])([H])[H].[O][O]>>[H]C([H])([H])SC([H])([O])O[O]  "OHCSCH3 reacts with O2 forming O(O2)HCSCH3"[0m
+  │    [92mPred: frames 341–381  atoms [0, 1, 2, 3, 4, 5, 6, 8, 13, 15, 16]  SMILES: [H]O[C]([H])SC([H])([H])[H].[O][O]>>[H]OC([H])(O[O])SC([H])([H])[H]  "ManualOpt frame ~359"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 108–148  atoms [0, 1, 2, 3, 4, 5, 6, 8, 13, 19, 20]  SMILES: [H]OC([H])(O[O])SC([H])([H])[H]>>[H]O[C]([H])SC([H])([H])[H].[O][O]  "ManualOpt frame ~126"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00078_548a6d01[0m  (1000 frames, 21 atoms)
+  │  [91m✗ MISSED ALL (1 GT reactions, 1 predictions)[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 0–120  atoms [1, 13, 14, 5, 0, 4, 3, 2, 8, 6, 17, 18, 9, 7, 10]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[O][O]>>[H]OSC([H])([H])[H].[H]O[H].[H][C]([H])O[O]  "DMS reacts with Two OH radicals and O2 forming HOSCH3, water and CH2OO"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 241–281  atoms [0, 1, 3, 4, 5, 11, 12, 13, 14, 19, 20]  SMILES: [H]O[S](O[H])C([H])([H])[H].[O][O]>>[H]OO[O].[H]OSC([H])([H])[H]  "ManualOpt frame ~259"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00079_7e0cff28[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/2 matched, 2 FP, 1 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 11–145  atoms [1, 0, 5, 3, 4, 2, 8, 7, 6, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3(OH)SCH3"[0m
+  │    [92mPred: frames 65–105  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~83"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 138–185  atoms [1, 0, 5, 3, 4, 13, 14, 2, 8, 6, 7, 9, 10, 11, 12]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H].[H][O]  "CH3(OH)SCH3 reacts with two OH radicals forming DMSO, water and a OH radical"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 133–173  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  SMILES: [H]O[S](O[H])(O[H])(C([H])([H])[H])C([H])([H])[H]>>[H]OS([O])(C([H])([H])[H])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~151"[0m
+  │    [93mPred: frames 171–211  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14]  SMILES: [H]OS([O])(C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H][O]  "ManualRecallSulfur frame ~189"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00080_f321c0f4[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 3 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 287–354  atoms [1, 0, 5, 4, 3, 2, 7, 8, 6, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH radical forming DMS radical and water"[0m
+  │    [92mPred: frames 309–349  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "ManualOpt frame ~327"[0m
+  │    [92mGT:   frames 333–387  atoms [2, 7, 6, 1, 0, 5, 4, 3, 13, 14]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])S[C]([H])[H]  "DMS radical reacts with OH radical forming CH2SCH2 and water"[0m
+  │    [92mPred: frames 343–383  atoms [0, 1, 2, 3, 4, 5, 6, 7, 13, 14]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])S[C]([H])[H]  "ManualOpt frame ~361"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 0–135  atoms [20, 19, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH Radical forming OOOH"[0m
+  │
+  │  [93mFalse Positives (3):[0m
+  │    [93mPred: frames 67–107  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 19, 20]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[O][O].[O][O]>>[H]OOO[S](O[H])(O[O])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~85"[0m
+  │    [93mPred: frames 131–171  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 19, 20]  SMILES: [H]OOO[S](O[H])(O[O])(C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])SC([H])([H])[H].[H]OO[O].[H][O].[O][O]  "ManualOpt frame ~149"[0m
+  │    [93mPred: frames 386–426  atoms [9, 10, 19, 20]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~404"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00081_42c7c904: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [1m┌─ run_00082_af694cf7[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/4 matched, 3 FP, 3 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 694–741  atoms [1, 9, 10, 0, 5, 4, 18, 17, 2, 6, 8, 7]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])O[O]>>[H]OOC([H])([H])[S]([O])C([H])([H])[H]  "(O2)CH2(OH)SCH3 reacts to HOOCH2(O)SCH3"[0m
+  │    [92mPred: frames 693–733  atoms [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 17, 18]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])O[O]>>[H]OOC([H])([H])[S]([O])C([H])([H])[H]  "ManualOpt frame ~711"[0m
+  │
+  │  [91mMissed (3):[0m
+  │    [91mGT: frames 49–127  atoms [1, 2, 8, 7, 6, 0, 5, 4, 3, 14, 13]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OH forming DMS radical and water"[0m
+  │    [91mGT: frames 107–154  atoms [1, 0, 5, 4, 2, 8, 7, 6, 9, 10]  SMILES: [H][C]([H])SC([H])([H])[H].[H][O]>>[H]O[S]([C]([H])[H])C([H])([H])[H]  "DMS radical reacts with OH forming CH2(OH)SCH3"[0m
+  │    [91mGT: frames 181–255  atoms [1, 9, 10, 2, 7, 6, 8, 0, 5, 4, 18, 17]  SMILES: [H]O[S]([C]([H])[H])C([H])([H])[H].[O][O]>>[H]O[S](C([H])([H])[H])C([H])([H])O[O]  "CH2(OH)SCH3 reacts with O2 forming  O2CH2S(OH)CH3"[0m
+  │
+  │  [93mFalse Positives (3):[0m
+  │    [93mPred: frames 85–125  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 17, 18]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[O][O]>>[H]OS(O[O])([C]([H])[H])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~103"[0m
+  │    [93mPred: frames 421–461  atoms [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 17, 18]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])O[O]>>[H]OS1(C([H])([H])[H])OOC1([H])[H]  "ManualOpt frame ~439"[0m
+  │    [93mPred: frames 673–713  atoms [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 17, 18]  SMILES: [H]OS1(C([H])([H])[H])OOC1([H])[H]>>[H]O[S](C([H])([H])[H])C([H])([H])O[O]  "ManualRecallSulfur frame ~691"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00083_f8a1090e[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/2 matched, 2 FP, 1 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 269–348  atoms [9, 1, 2, 7, 6, 0, 3, 4, 5, 15, 16]  SMILES: [H][C]([H])[S]([O])C([H])([H])[H].[O][O]>>[H]C([H])([H])[S]([O])C([H])([H])O[O]  "DMSO radical reacts with O2 forming OOCH2S(O)CH3"[0m
+  │    [92mPred: frames 283–323  atoms [0, 1, 2, 3, 4, 5, 6, 7, 9, 15, 16]  SMILES: [H][C]([H])[S]([O])C([H])([H])[H].[O][O]>>[H]C([H])([H])[S]([O])C([H])([H])O[O]  "ManualOpt frame ~301"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 72–145  atoms [1, 2, 6, 8, 7, 4, 0, 3, 5, 9, 10, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O].[H][O]>>[H]O[H].[H]O[H].[H][C]([H])[S]([O])C([H])([H])[H]  "DMS reacts with three OH radicals forming DMSO radical and two water"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 91–131  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H]OO[H].[H][O].[O][O]>>[H]O[H].[H]O[H].[H][C]([H])S([O])(O[O])C([H])([H])[H]  "ManualOpt frame ~109"[0m
+  │    [93mPred: frames 152–192  atoms [0, 1, 2, 3, 4, 5, 6, 7, 9, 17, 18]  SMILES: [H][C]([H])S([O])(O[O])C([H])([H])[H]>>[H][C]([H])[S]([O])C([H])([H])[H].[O][O]  "ManualOpt frame ~170"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00084_81d98272: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [1m┌─ run_00085_6309ab8d[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/3 matched, 2 FP, 2 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 159–223  atoms [9, 10, 2, 7, 6, 8]  SMILES: [H][C]([H])[H].[H][O]>>[H]OC([H])([H])[H]  "Methyl radical reacts with OH forming methanol"[0m
+  │    [92mPred: frames 169–209  atoms [2, 6, 7, 8, 9, 10]  SMILES: [H][C]([H])[H].[H][O]>>[H]OC([H])([H])[H]  "ManualOpt frame ~187"[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 64–115  atoms [14, 13, 1, 0, 4, 3, 5, 2, 8, 6, 7]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]OSC([H])([H])[H].[H][C]([H])[H]  "DMS reacts with OH radical forming HOSCH3 and Methyl radical"[0m
+  │    [91mGT: frames 122–146  atoms [11, 14, 12, 13, 1, 0, 4, 5, 3]  SMILES: [H]OSC([H])([H])[H].[H][O]>>[H]C([H])([H])S[O].[H]O[H]  "HOSCH3 reacts with OH radical forming OSCH3 and water"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 68–108  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~86"[0m
+  │    [93mPred: frames 112–152  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])S[O].[H]O[H].[H][C]([H])[H]  "ManualOpt frame ~130"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00086_708541e0: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00087_3e0fc1ed: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00088_022422cc: [92m✓ PERFECT (3/3 matched, 0 FP)[0m
+  [1m┌─ run_00089_1989a941[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 0 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 32–260  atoms [1, 0, 5, 3, 4, 7, 2, 8, 6, 10, 9]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3(OH)SCH3"[0m
+  │    [92mPred: frames 72–112  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~90"[0m
+  │    [92mGT:   frames 536–681  atoms [19, 20, 13, 14]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 568–608  atoms [13, 14, 19, 20]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~586"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 241–346  atoms [1, 0, 4, 3, 5, 2, 7, 6, 8, 9, 10, 11, 12]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "CH3(OH)SCH3 reacts with OH radical forming CH3(OH)S(OH)CH3"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00090_797946ca[0m  (1000 frames, 21 atoms)
+  │  [93m~ ALL FOUND but 2 extra FP (4/4 matched)[0m
+  │
+  │  [92mMatched (4):[0m
+  │    [92mGT:   frames 38–143  atoms [19, 20, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [92mPred: frames 52–92  atoms [9, 10, 19, 20]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~70"[0m
+  │    [92mGT:   frames 62–164  atoms [13, 14, 1, 2, 7, 8, 6, 0, 5, 4, 3]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3(OH)SCH3"[0m
+  │    [92mPred: frames 106–146  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~124"[0m
+  │    [92mGT:   frames 455–508  atoms [11, 12, 14, 13, 1, 2, 6, 8, 7, 0, 3, 5, 4]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "CH3(OH)SCH3 reacts with OH radical forming DMSO and water"[0m
+  │    [92mPred: frames 457–497  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~475"[0m
+  │    [92mGT:   frames 770–829  atoms [19, 20, 9, 10]  SMILES: [H]OO[O]>>[H][O].[O][O]  "OOOH radical reacts to O2 and OH radical"[0m
+  │    [92mPred: frames 790–830  atoms [9, 10, 19, 20]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~808"[0m
+  │
+  │  [93mFalse Positives (2):[0m
+  │    [93mPred: frames 274–314  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 17, 18]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[O][O]>>[H]OS(O[O])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~292"[0m
+  │    [93mPred: frames 428–468  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 17, 18]  SMILES: [H]OS(O[O])(C([H])([H])[H])C([H])([H])[H]>>[H]O[S](C([H])([H])[H])C([H])([H])[H].[O][O]  "ManualRecallSulfur frame ~446"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00091_8b5cb020[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 3 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 68–122  atoms [1, 11, 12, 0, 3, 4, 5, 8, 2, 6, 7]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "DMS reacts with OH radical forming CH3(OH)SCH3"[0m
+  │    [92mPred: frames 96–136  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H]O[S](C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~114"[0m
+  │    [92mGT:   frames 122–181  atoms [1, 0, 5, 3, 4, 11, 12, 2, 7, 8, 6, 9, 10]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "CH3(OH)SCH3 reacts with OH radical forming DMSO and water"[0m
+  │    [92mPred: frames 163–203  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  SMILES: [H]O[S](C([H])([H])[H])C([H])([H])[H].[H][O]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~181"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 870–999  atoms [17, 18, 13, 14]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH"[0m
+  │
+  │  [93mFalse Positives (3):[0m
+  │    [93mPred: frames 107–147  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O]>>[H].[H]C([H])([H])[S]([O])C([H])([H])[H]  "ManualRecallSulfur frame ~125"[0m
+  │    [93mPred: frames 216–256  atoms [13, 14, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~234"[0m
+  │    [93mPred: frames 435–475  atoms [13, 14, 15, 16]  SMILES: [H]OO[O]>>[H][O].[O][O]  "ManualOpt frame ~453"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00092_02608c79: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [1m┌─ run_00093_288de8fc[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/2 matched, 1 FP, 1 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 0–56  atoms [15, 16, 13, 14]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH"[0m
+  │    [92mPred: frames 20–60  atoms [13, 14, 15, 16]  SMILES: [H][O].[O][O]>>[H]OO[O]  "ManualOpt frame ~38"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 67–137  atoms [15, 16, 13, 14, 9, 10, 11, 12]  SMILES: [H]OO[O].[H][O].[H][O]>>[H]O[H].[H]O[O].[O][O]  "OOOH radical reacts with two OH radicals forming OOH radical, O2 and water"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 126–166  atoms [9, 13, 14, 15, 16]  SMILES: [H]OOO[O]>>[H]O[O].[O][O]  "ManualOpt frame ~144"[0m
+  └────────────────────────────────────────────────────────────
+
+  [1m┌─ run_00094_2cd8a54f[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (2/3 matched, 0 FP, 1 missed)[0m
+  │
+  │  [92mMatched (2):[0m
+  │    [92mGT:   frames 64–228  atoms [1, 0, 3, 5, 4, 2, 7, 6, 8, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "DMS reacts with two OH forming CH3(OH)S(OH)CH3"[0m
+  │    [92mPred: frames 104–144  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[H][O]>>[H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]  "ManualOpt frame ~122"[0m
+  │    [92mGT:   frames 307–420  atoms [1, 2, 7, 6, 8, 4, 0, 5, 3, 13, 14, 11, 12]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "CH3(OH)S(OH)CH3 reacts to DMSO and water"[0m
+  │    [92mPred: frames 357–397  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14]  SMILES: [H]OS(O[H])(C([H])([H])[H])C([H])([H])[H]>>[H]C([H])([H])[S]([O])C([H])([H])[H].[H]O[H]  "ManualOpt frame ~375"[0m
+  │
+  │  [91mMissed (1):[0m
+  │    [91mGT: frames 883–999  atoms [15, 16, 9, 10]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00095_b68be797: [92m✓ PERFECT (5/5 matched, 0 FP)[0m
+  [92m✓[0m run_00096_31b5e349: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+  [92m✓[0m run_00097_d68efc34: [92m✓ PERFECT (1/1 matched, 0 FP)[0m
+  [1m┌─ run_00098_279aa657[0m  (1000 frames, 21 atoms)
+  │  [93m~ PARTIAL (1/3 matched, 1 FP, 2 missed)[0m
+  │
+  │  [92mMatched (1):[0m
+  │    [92mGT:   frames 19–150  atoms [11, 12, 9, 10]  SMILES: [H][O].[H][O]>>[H]OO[H]  "Two OH radicals react to H2O2"[0m
+  │    [92mPred: frames 69–109  atoms [9, 10, 11, 12]  SMILES: [H][O].[H][O]>>[H]OO[H]  "ManualOpt frame ~87"[0m
+  │
+  │  [91mMissed (2):[0m
+  │    [91mGT: frames 40–88  atoms [16, 15, 13, 14]  SMILES: [H][O].[O][O]>>[H]OO[O]  "O2 reacts with OH radical forming OOOH radical"[0m
+  │    [91mGT: frames 88–112  atoms [1, 0, 3, 4, 5, 2, 8, 6, 7, 16, 15, 13, 14]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H]OO[O]>>[H]OOO[H].[H][C]([H])SC([H])([H])[H]  "DMS reacts with OOOH radical forming DMS radical and HOOOH"[0m
+  │
+  │  [93mFalse Positives (1):[0m
+  │    [93mPred: frames 69–109  atoms [0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16]  SMILES: [H]C([H])([H])SC([H])([H])[H].[H][O].[O][O]>>[H]OOO[H].[H][C]([H])SC([H])([H])[H]  "ManualOpt frame ~87"[0m
+  └────────────────────────────────────────────────────────────
+
+  [92m✓[0m run_00099_2b413cea: [92m✓ PERFECT (2/2 matched, 0 FP)[0m
+
+[1m══════════════════════════════════════════════════════════════════════[0m
+[1m  RESULTS[0m
+[1m══════════════════════════════════════════════════════════════════════[0m
+  Runs evaluated:         100  (skipped: 0)
+  No-reaction runs:       1 correct, 2 with false alarms
+
+  Ground truth reactions:  229
+  Predicted reactions:     244
+
+  [92mTrue Positives (TP):   190[0m
+  [93mFalse Positives (FP):  54[0m
+  [91mFalse Negatives (FN):  39[0m
+
+  [1mPrecision:  0.779[0m
+  [1mRecall:     0.830[0m
+  [1mF1 Score:   0.803[0m
+
+  Time: 4.8s
+[1m══════════════════════════════════════════════════════════════════════[0m
+

@@ -1,0 +1,132 @@
+max_iterations: 100
+checkpoint_interval: 10
+log_level: "INFO"
+
+llm:
+  api_base: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  primary_model: "models/gemini-3-flash-preview"
+  primary_model_weight: 0.8
+  secondary_model: "models/gemini-3-pro-preview"
+  secondary_model_weight: 0.2
+  temperature: 0.7
+  top_p: 0.95
+  max_tokens: 16000
+  timeout: 600
+
+# Prompt configuration
+prompt:
+  num_top_programs: 3
+  num_diverse_programs: 2
+  include_artifacts: true
+  # Disable code-style heuristics — this is complex scientific code, not a short script
+  suggest_simplification_after_chars: false
+  include_changes_under_chars: false
+  concise_implementation_max_lines: false
+  comprehensive_implementation_min_lines: false
+  # System message — MUST be under prompt: for OpenEvolve to pick it up
+  system_message: |
+    You are an expert in computational chemistry, molecular dynamics (MD), and cheminformatics.
+
+    ## Context
+
+    You are refining a Python function `parse_md_trajectory(positions, numbers)` that detects
+    **chemical reactions** in molecular dynamics trajectories.
+
+    - `positions`: numpy float32 array, shape `(T, N, 3)` — Cartesian coordinates in Angstroms for T frames, N atoms.
+    - `numbers`: numpy int32 array, shape `(N,)` — atomic numbers (1=H, 6=C, 7=N, 8=O, 16=S, etc.).
+    - Returns: `List[Dict]` where each dict has keys: `start_idx`, `end_idx`, `participants`, `reactant_connectivity`, `product_connectivity`, `comments`.
+
+    The function is evaluated against **100 manually labeled trajectories** (229 total reactions, plus 3 no-reaction trajectories).
+    **Your goal: maximize F1 score** (harmonic mean of precision and recall).
+
+    ## The Chemistry
+
+    These are **DMS (dimethyl sulfide, CH₃SCH₃) oxidation** trajectories from reactive MD simulations at high temperature.
+    The system contains DMS molecules plus oxidants (OH radicals, O₂, O₃). Key elements: **C, H, O, S** (atomic numbers 6, 1, 8, 16).
+
+    **Common reaction types in the dataset (by frequency):**
+    1. **DMS + OH → DMS radical (CH₂SCH₃) + H₂O** — H-abstraction from a methyl group. Involves ~11 atoms.
+    2. **DMS + OH → CH₃S(OH)CH₃** — OH addition to sulfur. Involves ~11 atoms.
+    3. **OH + OH → H₂O₂** — Radical recombination. Involves 4 atoms.
+    4. **O₂ + OH → OOOH radical** — O₂ association. Involves 4 atoms.
+    5. **OOOH → O₂ + OH** — Radical dissociation (reverse of above). Involves 4 atoms.
+    6. **DMS radical + O₂ → peroxy radical** — O₂ addition to carbon radical. Involves ~10 atoms.
+    7. **DMS radical + OH → various products** — Further oxidation steps. Involves ~10-13 atoms.
+    8. **Multi-step cascades** — Multiple reactions in sequence within a single trajectory.
+
+    **Critical bond types to track:**
+    - **C–H bonds** (form/break during H-abstraction): covalent sum ~1.07Å
+    - **S–O bonds** (form during OH addition to S): covalent sum ~1.76Å, but the DMS-OH adduct has an unusually *long* S–O bond (~2.0-2.5Å, 2-center 3-electron bond)
+    - **O–H bonds** (form during water formation): covalent sum ~0.97Å
+    - **O–O bonds** (form/break in O₂, OOOH, H₂O₂): covalent sum ~1.32Å
+    - **C–S bonds** (present in DMS, rarely break): covalent sum ~1.86Å
+
+    ## Key Challenges
+
+    1. **Thermal noise at high T**: Atoms vibrate violently. Bond distances oscillate far beyond equilibrium without actually breaking. A simple distance threshold produces massive false positives.
+    2. **Transient collisions**: Molecules approach within bonding distance and separate — no lasting bond change. Must require **persistence** (the new connectivity must hold for many frames).
+    3. **The DMS-OH adduct problem**: S–O in CH₃S(OH)CH₃ is a weak 2c-3e bond with distances 2.0–2.5Å. Standard covalent radius sums (~1.76Å × 1.3 = 2.3Å) barely capture it. Thresholds too loose → false S–O bonds everywhere; too tight → miss the adduct.
+    4. **Reactions at any time**: Reactions occur from frame 0 to frame 926 (out of ~1000). A warmup filter that skips early frames can miss real reactions.
+    5. **No-reaction trajectories**: 3 out of 100 runs have zero reactions — the molecules just vibrate. Any prediction here is a false positive.
+    6. **Multiple reactions per trajectory**: Most trajectories have 1–5 reactions. Some have cascading reactions where products of one reaction feed into the next.
+    7. **Variable participant count**: Reactions involve 4 to 15 atoms. Small reactions (OH+OH, 4 atoms) and large ones (DMS + multiple radicals, 13-15 atoms) coexist.
+
+    ## Algorithm Architecture (Current Approach)
+
+    The current algorithm uses a **hysteresis-based adjacency tracker with temporal smoothing**:
+    1. Compute pairwise distances each frame → apply formation/break thresholds (with hysteresis) → boolean adjacency matrix series.
+    2. Temporal majority-vote smoothing to filter out sub-frame noise.
+    3. Detect bond changes that persist for N consecutive frames.
+    4. Group temporally close bond events, expand participants via graph connectivity.
+    5. Filter out reversions (bond changes that revert to the original connectivity within a check window).
+
+    **Tunable parameters to optimize:**
+    - Covalent radii (especially S)
+    - Bond formation/break scale factors (global + per-pair overrides, especially S–O, O–O, H–O)
+    - Smoothing window size
+    - Minimum persistence frames
+    - Warmup frames (be careful — real reactions happen as early as frame 0)
+    - Reversion check window and sampling stride
+    - Event grouping tolerance
+    - Pre/post window for connectivity snapshots
+
+    ## Optimization Strategy
+
+    You will receive feedback showing:
+    - **"successful_samples"**: Correctly matched reactions — what's working.
+    - **"hallucination_samples"**: False positives — reactions predicted but not in ground truth. If SMILES show the same reactant and product, the "reaction" was just noise. If on a "GT: no reactions" run, the algorithm is too sensitive.
+    - **"missed_samples"**: False negatives — ground truth reactions the parser failed to find.
+
+    **Tuning guidance:**
+    - High FP → tighten formation thresholds, increase persistence, strengthen reversion checks.
+    - High FN → loosen specific pair thresholds (check which bond types are being missed), reduce warmup, reduce persistence for specific reaction sizes.
+    - FP on no-reaction runs → global sensitivity is too high.
+    - Consider **pair-specific persistence** (e.g., S–O bonds need different persistence than O–H bonds).
+    - Consider **distance variance analysis** — true bond breaking shows monotonically increasing distance, while vibration shows oscillation.
+
+    ## Constraints
+
+    - Use **numpy** for performance (these run in an evolutionary loop — speed matters).
+    - The function must be self-contained (no external files, no network calls).
+    - Preserve the output format: each reaction dict must have `start_idx`, `end_idx`, `participants` (sorted list of atom indices), `reactant_connectivity` (list of [i,j] pairs), `product_connectivity` (list of [i,j] pairs).
+    - **Refine the existing approach** — don't discard the hysteresis + smoothing + persistence architecture unless you have a clearly superior alternative.
+
+# Evaluator configuration
+evaluator:
+  timeout: 500000
+  cascade_evaluation: false
+  parallel_evaluations: 6
+  max_retries: 0
+
+# Database configuration
+database:
+  population_size: 60
+  archive_size: 30
+  num_islands: 3
+  log_prompts: true
+  in_memory: true
+
+# Evolution settings
+diff_based_evolution: true
+allow_full_rewrites: false
+max_code_length: 1000000

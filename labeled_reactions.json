@@ -1,0 +1,449 @@
+[
+  {
+    "run_dir": "run_00000_e5d9788b",
+    "n_reactions": 5,
+    "labeled_at": "2026-02-09T09:54:51.809719",
+    "reactions": [
+      {
+        "start_idx": 60,
+        "end_idx": 124,
+        "participants": [
+          7,
+          2,
+          8,
+          6,
+          1,
+          0,
+          3,
+          4,
+          5,
+          14,
+          13
+        ],
+        "reactant_connectivity": [
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "product_connectivity": [
+          [
+            13,
+            14
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "DMS reacts with OH forming DMS radical and water"
+      },
+      {
+        "start_idx": 0,
+        "end_idx": 122,
+        "participants": [
+          9,
+          10,
+          15,
+          16
+        ],
+        "reactant_connectivity": [
+          [
+            9,
+            10
+          ],
+          [
+            16,
+            15
+          ]
+        ],
+        "product_connectivity": [
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "O2 reacts with OH radical forming OOOH radical"
+      },
+      {
+        "start_idx": 146,
+        "end_idx": 216,
+        "participants": [
+          15,
+          16,
+          9,
+          10
+        ],
+        "reactant_connectivity": [
+          [
+            10,
+            9
+          ],
+          [
+            16,
+            15
+          ]
+        ],
+        "product_connectivity": [
+          [
+            16,
+            15
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "OOOH radical dissociation"
+      },
+      {
+        "start_idx": 256,
+        "end_idx": 352,
+        "participants": [
+          1,
+          8,
+          2,
+          6,
+          7,
+          3,
+          0,
+          5,
+          19,
+          20
+        ],
+        "reactant_connectivity": [
+          [
+            19,
+            20
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "product_connectivity": [
+          [
+            20,
+            19
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "DMS radical reacts with O2 forming Ch3SC(O2)H2"
+      },
+      {
+        "start_idx": 834,
+        "end_idx": 958,
+        "participants": [
+          12,
+          11,
+          9,
+          10
+        ],
+        "reactant_connectivity": [
+          [
+            11,
+            12
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "product_connectivity": [
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "Two OH radicals form H2O2"
+      }
+    ]
+  },
+  {
+    "run_dir": "run_00001_883506a2",
+    "n_reactions": 4,
+    "labeled_at": "2026-02-09T10:09:23.665222",
+    "reactions": [
+      {
+        "start_idx": 0,
+        "end_idx": 146,
+        "participants": [
+          12,
+          11,
+          16,
+          15
+        ],
+        "reactant_connectivity": [
+          [
+            11,
+            12
+          ],
+          [
+            16,
+            15
+          ]
+        ],
+        "product_connectivity": [
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "O2 reacts with OH forming"
+      },
+      {
+        "start_idx": 51,
+        "end_idx": 145,
+        "participants": [
+          17,
+          18,
+          13,
+          14
+        ],
+        "reactant_connectivity": [
+          [
+            17,
+            18
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "product_connectivity": [
+          [
+            14,
+            13
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            18,
+            17
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "O2 reacts with OH forming OOOH"
+      },
+      {
+        "start_idx": 445,
+        "end_idx": 512,
+        "participants": [
+          15,
+          16,
+          11,
+          12
+        ],
+        "reactant_connectivity": [
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "product_connectivity": [
+          [
+            12,
+            11
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "OOOH radical dissociates to O2 and OH radical"
+      },
+      {
+        "start_idx": 515,
+        "end_idx": 573,
+        "participants": [
+          14,
+          13,
+          18,
+          17
+        ],
+        "reactant_connectivity": [
+          [
+            14,
+            13
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            18,
+            17
+          ]
+        ],
+        "product_connectivity": [
+          [
+            13,
+            14
+          ],
+          [
+            18,
+            17
+          ]
+        ],
+        "label": "Manually Verified",
+        "comments": "OOOH radical dissociates to O2 and OH radical"
+      }
+    ]
+  }
+]

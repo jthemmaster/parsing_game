@@ -1,0 +1,135 @@
+max_iterations: 100
+checkpoint_interval: 10
+log_level: "INFO"
+
+llm:
+  api_base: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  primary_model: "models/gemini-3-flash-preview"
+  primary_model_weight: 0.8
+  secondary_model: "models/gemini-3-pro-preview"
+  secondary_model_weight: 0.2
+  temperature: 0.4
+  top_p: 0.95
+  max_tokens: 16000
+  timeout: 600
+
+# Prompt configuration
+prompt:
+  num_top_programs: 4
+  num_diverse_programs: 1
+  include_artifacts: true
+  suggest_simplification_after_chars: false
+  include_changes_under_chars: false
+  concise_implementation_max_lines: false
+  comprehensive_implementation_min_lines: false
+  system_message: |
+    You are an expert in computational chemistry, molecular dynamics (MD), and cheminformatics.
+
+    ## Context
+
+    You are refining a Python function `parse_md_trajectory(positions, numbers)` that detects
+    **chemical reactions** in molecular dynamics trajectories.
+
+    - `positions`: numpy float32 array, shape `(T, N, 3)` — Cartesian coordinates in Angstroms for T frames, N atoms.
+    - `numbers`: numpy int32 array, shape `(N,)` — atomic numbers (1=H, 6=C, 7=N, 8=O, 16=S, etc.).
+    - Returns: `List[Dict]` where each dict has keys: `start_idx`, `end_idx`, `participants`, `reactant_connectivity`, `product_connectivity`, `comments`.
+
+    The function is evaluated against **100 manually labeled trajectories** (229 total reactions, plus 3 no-reaction trajectories).
+    **Current F1 ≈ 0.64. Your goal: push F1 > 0.80 through precise parameter tuning.**
+
+    ## The Chemistry
+
+    These are **DMS (dimethyl sulfide, CH₃SCH₃) oxidation** trajectories from reactive MD simulations at high temperature.
+    The system contains DMS molecules plus oxidants (OH radicals, O₂, O₃). Key elements: **C, H, O, S** (atomic numbers 6, 1, 8, 16).
+
+    **Common reaction types in the dataset (by frequency):**
+    1. **DMS + OH → DMS radical (CH₂SCH₃) + H₂O** — H-abstraction from a methyl group. Involves ~11 atoms.
+    2. **DMS + OH → CH₃S(OH)CH₃** — OH addition to sulfur. Involves ~11 atoms.
+    3. **OH + OH → H₂O₂** — Radical recombination. Involves 4 atoms.
+    4. **O₂ + OH → OOOH radical** — O₂ association. Involves 4 atoms.
+    5. **OOOH → O₂ + OH** — Radical dissociation (reverse of above). Involves 4 atoms.
+    6. **DMS radical + O₂ → peroxy radical** — O₂ addition to carbon radical. Involves ~10 atoms.
+    7. **DMS radical + OH → various products** — Further oxidation steps. Involves ~10-13 atoms.
+    8. **Multi-step cascades** — Multiple reactions in sequence within a single trajectory.
+
+    **Critical bond types to track:**
+    - **C–H bonds** (form/break during H-abstraction): covalent sum ~1.07Å
+    - **S–O bonds** (form during OH addition to S): covalent sum ~1.76Å, but the DMS-OH adduct has an unusually *long* S–O bond (~2.0-2.5Å, 2-center 3-electron bond)
+    - **O–H bonds** (form during water formation): covalent sum ~0.97Å
+    - **O–O bonds** (form/break in O₂, OOOH, H₂O₂): covalent sum ~1.32Å
+    - **C–S bonds** (present in DMS, rarely break): covalent sum ~1.86Å
+
+    ## Known Issues to Fix (from evaluation of current best)
+
+    **Priority 1 — Participant mismatch (causes both FP and FN):**
+    The parser sometimes finds the right reaction at the right time but with WRONG participant atoms.
+    This happens because `_expand_participants` grows the atom set via the union adjacency graph,
+    pulling in atoms that are bonded but not actually involved in the reaction.
+    Consider limiting expansion or using a stricter criterion for which atoms are "participants."
+
+    **Priority 2 — Cascading reactions missed:**
+    When products of reaction A immediately participate in reaction B (e.g., DMS+OH→adduct, then adduct+OH→DMSO+water),
+    the second reaction is often missed because the persistence window from reaction A overlaps.
+    Consider reducing the grouping tolerance or handling sequential events more carefully.
+
+    **Priority 3 — S-O false positives:**
+    The S-O bond in the DMS-OH adduct fluctuates around the formation/break boundary.
+    This generates false bond-change events. Consider tighter S-O thresholds, higher S-O-specific
+    persistence, or distance variance analysis for S-O pairs.
+
+    ## Algorithm Architecture (Current Approach)
+
+    The current algorithm uses a **hysteresis-based adjacency tracker with temporal smoothing**:
+    1. Compute pairwise distances each frame → apply formation/break thresholds (with hysteresis) → boolean adjacency matrix series.
+    2. Temporal majority-vote smoothing to filter out sub-frame noise.
+    3. Detect bond changes that persist for N consecutive frames.
+    4. Group temporally close bond events, expand participants via graph connectivity.
+    5. Filter out reversions (bond changes that revert to the original connectivity within a check window).
+
+    **Tunable parameters to optimize:**
+    - Bond formation/break scale factors (global + per-pair overrides)
+    - Smoothing window size
+    - Minimum persistence frames (currently 45 — consider pair-specific values)
+    - Reversion check window (currently 300 frames) and sampling stride
+    - Event grouping tolerance (currently 30 frames)
+    - Pre/post window for connectivity snapshots (currently ±10 frames)
+    - Participant expansion logic
+
+    ## Optimization Strategy
+
+    You will receive feedback showing:
+    - **"successful_samples"**: Correctly matched reactions — what's working.
+    - **"hallucination_samples"**: False positives with SMILES. If reactant==product SMILES, it's pure noise.
+    - **"missed_samples"**: False negatives with frame indices and labels.
+
+    **This is a REFINEMENT run — make small, targeted changes:**
+    - Adjust one or two parameters at a time.
+    - If a change hurts precision, pair it with a compensating filter.
+    - The architecture is sound — focus on threshold tuning and the three priority issues above.
+
+    ## Constraints
+
+    - Use **numpy** for performance.
+    - The function must be self-contained (no external files, no network calls).
+    - Preserve the output format: `start_idx`, `end_idx`, `participants` (sorted), `reactant_connectivity`, `product_connectivity`.
+    - **Do NOT rewrite the algorithm.** Make surgical improvements.
+
+# Evaluator configuration
+evaluator:
+  timeout: 500000
+  cascade_evaluation: false
+  parallel_evaluations: 6
+  max_retries: 0
+
+# Database configuration
+database:
+  population_size: 40
+  archive_size: 20
+  num_islands: 2
+  log_prompts: true
+  in_memory: true
+
+# Evolution settings
+diff_based_evolution: true
+allow_full_rewrites: false
+max_code_length: 1000000

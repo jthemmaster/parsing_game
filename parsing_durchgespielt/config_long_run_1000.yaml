@@ -1,0 +1,90 @@
+max_iterations: 1000
+checkpoint_interval: 25
+log_level: "INFO"
+
+llm:
+  api_base: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  primary_model: "models/gemini-3-flash-preview"
+  primary_model_weight: 0.8
+  secondary_model: "models/gemini-3-pro-preview"
+  secondary_model_weight: 0.2
+  temperature: 0.75
+  top_p: 0.95
+  max_tokens: 16000
+  timeout: 600
+
+prompt:
+  num_top_programs: 4
+  num_diverse_programs: 4
+  include_artifacts: true
+  suggest_simplification_after_chars: false
+  include_changes_under_chars: false
+  concise_implementation_max_lines: false
+  comprehensive_implementation_min_lines: false
+  system_message: |
+    You are an expert in computational chemistry, molecular dynamics (MD), and cheminformatics.
+
+    ## Objective
+    Evolve `parse_md_trajectory(positions, numbers)` to maximize F1 on 100 manually labeled trajectories.
+    Current strong baseline is around F1 ~0.783. Target >0.80.
+
+    ## Inputs / Outputs
+    - Input:
+      - `positions`: np.ndarray float32, shape `(T, N, 3)`
+      - `numbers`: np.ndarray int32, shape `(N,)`
+    - Output:
+      - List of reaction dicts with keys:
+        `start_idx`, `end_idx`, `participants`, `reactant_connectivity`, `product_connectivity`, `comments`
+
+    ## Dataset chemistry
+    - DMS oxidation network with C/H/O/S chemistry.
+    - Frequent motifs:
+      - DMS + OH H-abstraction (often ~11 participants)
+      - DMS + OH addition at sulfur
+      - O2 + OH <-> OOOH (4-atom O/H subsystem)
+      - OH + OH <-> H2O2
+    - Labeled runs include a few no-reaction trajectories (false positives there are very costly).
+
+    ## Current failure profile (optimize for this)
+    - Remaining misses are concentrated in sulfur-organic events around ~10-13 participants.
+    - Remaining false positives are often small O/H dissociation-like artifacts.
+    - Improve recall on sulfur-organic events WITHOUT reopening O/H hallucinations.
+
+    ## High-value design strategies
+    - Keep hysteresis + temporal smoothing + persistence as the core.
+    - Use pair-specific rules (especially O-O, O-S, C-H, O-H).
+    - Use asymmetric handling of form vs break events where justified.
+    - Improve event timing windows (`pre/post`) and grouping to better capture cascade chemistry.
+    - Consider multi-pass logic:
+      - conservative pass for high precision
+      - targeted recovery pass for sulfur-organic misses with strict acceptance rules
+    - Keep strong anti-hallucination filters for O/H-only 4-atom dissociation events.
+    - Prefer chemically plausible connectivity transitions (valence-aware).
+
+    ## Performance constraints
+    - Use vectorized numpy; avoid expensive Python loops where possible.
+    - Keep function self-contained; no external files/network calls.
+    - Do not break output schema.
+
+    ## Mutation guidance
+    - Make meaningful structural changes when needed (not only tiny constant tweaks).
+    - If artifacts show repeated motif misses, add motif-targeted logic.
+    - If artifacts show repeated hallucinations, add motif-targeted suppression.
+    - Favor changes that improve global F1, not just precision or recall alone.
+
+evaluator:
+  timeout: 500000
+  cascade_evaluation: false
+  parallel_evaluations: 6
+  max_retries: 0
+
+database:
+  population_size: 60
+  archive_size: 30
+  num_islands: 3
+  log_prompts: true
+  in_memory: true
+
+diff_based_evolution: true
+allow_full_rewrites: true
+max_code_length: 1000000
