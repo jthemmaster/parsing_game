@@ -148,9 +148,13 @@ This evaluates parser output against `labeled_reactions.json` and reports precis
   - each run directory contains `run.xyz`
   - `LOCAL_OUTPUT_FILE` path is writable
 
-## Project Value (CV-ready summary)
+## Project Highlights
 
-- Designed and implemented an end-to-end data-labeling system for MD reaction parsing.
-- Built a dual-source backend (MongoDB + local dataset mode) with consistent API contracts.
-- Added robust local labeling flow with completion tracking and safe persistence.
-- Integrated evaluation tooling to close the loop between manual labels and parser optimization.
+- Designed and implemented an end-to-end data-labeling workflow for MD reaction parsing.
+- Built a dual-source backend (MongoDB and local dataset mode) with consistent API contracts.
+- Added a structured local labeling flow with completion tracking and reliable file persistence.
+- Integrated evaluator tooling to connect manual labels with parser benchmarking and iteration.
+
+## Development Notes
+
+This project was developed with AI-assisted engineering support, including GPT-5.2 Codex, and manually reviewed during implementation and testing.
